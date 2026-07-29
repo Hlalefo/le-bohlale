@@ -77,22 +77,26 @@ function NodeField() {
           <bufferAttribute
             attach="attributes-position"
             count={linePositions.length / 3}
-            array={linePositions}
-            itemSize={3}
+            args={[linePositions, 3]}
           />
         </bufferGeometry>
-        <lineBasicMaterial color={GOLD} transparent opacity={0.06} />
       </lineSegments>
+
       <points ref={points}>
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"
             count={NODE_COUNT}
-            array={positions}
-            itemSize={3}
+            args={[positions, 3]}
           />
         </bufferGeometry>
-        <pointsMaterial color={GOLD} size={0.045} transparent opacity={0.5} sizeAttenuation />
+        <pointsMaterial
+          color={GOLD}
+          size={0.045}
+          transparent
+          opacity={0.5}
+          sizeAttenuation
+        />
       </points>
     </group>
   );
@@ -107,7 +111,7 @@ export function NetworkBackground() {
     >
       <Canvas
         dpr={[1, 1.5]}
-        camera={{ position: [0, 0, 11], fov: 45 }}
+        camera={{ position: [0, 0, 12], fov: 45 }}
         gl={{ antialias: true, alpha: true }}
       >
         <NodeField />
