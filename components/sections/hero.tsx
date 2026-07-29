@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { HeroOrb } from "@/components/three/hero-orb-loader";
 
 export function Hero() {
   return (
-    <section className="flex min-h-[80vh] flex-col justify-center px-[6vw]">
-      <div className="max-w-[880px]">
+    <section className="relative flex min-h-[80vh] flex-col justify-center overflow-hidden px-[6vw]">
+      <HeroOrb />
+      <div className="relative max-w-[880px]">
         <Reveal>
           <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-ink-border px-[14px] py-[6px] font-mono text-xs uppercase tracking-[0.14em] text-ink2">
-            <span className="h-1.5 w-1.5 rounded-full bg-success" />
+            {/* <span className="h-1.5 w-1.5 rounded-full bg-success" /> */}
             Le Bohlale Automation
           </div>
         </Reveal>

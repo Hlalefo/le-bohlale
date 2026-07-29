@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import { statHighlights } from "@/lib/mock-data";
+import { StaggerGroup } from "@/components/gsap/stagger-group";
 
 function useCountUp(target: number, duration = 1400) {
   const [value, setValue] = useState(0);
@@ -43,11 +44,11 @@ function StatCard({ stat }: { stat: (typeof statHighlights)[number] }) {
 export function Stats() {
   return (
     <section className="border-t border-ink-borderSoft px-[6vw] py-20">
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-8">
+      <StaggerGroup className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-8">
         {statHighlights.map((s) => (
           <StatCard key={s.label} stat={s} />
         ))}
-      </div>
+      </StaggerGroup>
     </section>
   );
 }

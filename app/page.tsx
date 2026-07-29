@@ -8,7 +8,7 @@ import { Reveal } from "@/components/reveal";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-ink">
+    <main className="min-h-screen">
       <Hero />
       <Stats />
       <Explore />

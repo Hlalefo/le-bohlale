@@ -1,5 +1,7 @@
 import { Reveal, SectionLabel } from "@/components/reveal";
 import { dashboardMetrics, mockInvoices } from "@/lib/mock-data";
+import { StaggerGroup } from "@/components/gsap/stagger-group";
+import { TiltCard } from "@/components/gsap/tilt-card";
 
 const STATUS_LABEL: Record<string, string> = {
   draft: "Draft",
@@ -40,23 +42,25 @@ export function Dashboard() {
         </h2>
       </Reveal>
 
-      <Reveal delay={0.05}>
-        <div className="mb-9 grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3.5">
-          {metrics.map((m) => (
-            <div key={m.label} className="rounded-xl border border-ink-border bg-ink-raised px-4.5 py-4.5 p-[18px]">
-              <div className="mb-2 text-xs text-ink2">{m.label}</div>
-              <div
-                className="font-mono text-[21px]"
-                style={{
-                  color: m.tone === "success" ? "#34D399" : m.tone === "danger" ? "#EF6461" : "#F5F3EE",
-                }}
-              >
-                {m.value}
-              </div>
+      <StaggerGroup className="mb-9 grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3.5" y={10}>
+        {metrics.map((m) => (
+          <TiltCard
+            key={m.label}
+            max={3}
+            className="rounded-xl border border-ink-border bg-ink-raised px-4.5 py-4.5 p-[18px]"
+          >
+            <div className="mb-2 text-xs text-ink2">{m.label}</div>
+            <div
+              className="font-mono text-[21px]"
+              style={{
+                color: m.tone === "success" ? "#34D399" : m.tone === "danger" ? "#EF6461" : "#F5F3EE",
+              }}
+            >
+              {m.value}
             </div>
-          ))}
-        </div>
-      </Reveal>
+          </TiltCard>
+        ))}
+      </StaggerGroup>
 
       <Reveal delay={0.1}>
         <div className="overflow-hidden rounded-xl border border-ink-border">

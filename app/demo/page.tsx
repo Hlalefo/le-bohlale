@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function DemoPage() {
   return (
-    <main className="min-h-screen bg-ink">
+    <main className="min-h-screen">
       <InteractiveDemo />
     </main>
   );

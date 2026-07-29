@@ -1,9 +1,7 @@
 # Le Bohlale Automation — Workflow Demo
 
-An interactive sales demonstration built for Le Bohlale Automation. It is
-**not** accounting software, an ERP, or an invoicing application — it is a
-guided experience that shows a business owner how manual invoice chasing
-becomes an automated workflow, ending in a call to book a Workflow Review.
+My friend is an accoutant and she was venting about how they have a lot of repetative tasks at work, 
+one of them being the invoice tracking. Like a true developer and AI automator I thought i could actually create a demo for her to show her how easy life can be with automation in a work place.
 
 ## Stack
 

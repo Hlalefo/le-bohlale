@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ImpactPage() {
   return (
-    <main className="min-h-screen bg-ink">
+    <main className="min-h-screen">
       <BusinessImpact />
       <Integrations />
       <div id="book-call">

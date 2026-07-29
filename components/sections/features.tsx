@@ -1,5 +1,6 @@
 import { LayoutDashboard, Bell, Sparkles, Wallet, AlertTriangle, BarChart3 } from "lucide-react";
 import { Reveal, SectionLabel } from "@/components/reveal";
+import { TiltCard } from "@/components/gsap/tilt-card";
 
 const FEATURES = [
   {
@@ -46,11 +47,11 @@ export function Features() {
       <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-px border border-ink-borderSoft bg-ink-borderSoft">
         {FEATURES.map((f, i) => (
           <Reveal key={f.title} delay={i * 0.04}>
-            <div className="h-full bg-ink px-7 py-8">
+            <TiltCard className="h-full bg-ink px-7 py-8" max={4}>
               <f.icon size={20} className="text-gold" strokeWidth={1.6} />
               <div className="mt-4.5 mt-[18px] text-[16px] font-medium text-[#F5F3EE]">{f.title}</div>
               <div className="mt-2 text-sm leading-relaxed text-ink2">{f.desc}</div>
-            </div>
+            </TiltCard>
           </Reveal>
         ))}
       </div>

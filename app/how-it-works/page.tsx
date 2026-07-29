@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function HowItWorksPage() {
   return (
-    <main className="min-h-screen bg-ink">
+    <main className="min-h-screen">
       <Comparison />
       <WorkflowDiagram />
       <Features />

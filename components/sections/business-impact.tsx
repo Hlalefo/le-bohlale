@@ -1,6 +1,7 @@
 import { CheckCircle2, TrendingDown, TrendingUp } from "lucide-react";
 import { Reveal, SectionLabel } from "@/components/reveal";
 import { businessImpact } from "@/lib/mock-data";
+import { TiltCard } from "@/components/gsap/tilt-card";
 
 const VALUE_POINTS = [
   "Reduce admin time",
@@ -38,7 +39,7 @@ export function BusinessImpact() {
 
         <Reveal delay={0.1}>
           <div className="flex min-w-[300px] flex-1 gap-5">
-            <div className="flex-1 rounded-card border border-ink-border p-6">
+            <TiltCard max={3} className="flex-1 rounded-card border border-ink-border p-6">
               <div className="mb-4 flex items-center gap-1.5 text-xs text-ink2">
                 <TrendingDown size={14} /> Before
               </div>
@@ -53,8 +54,8 @@ export function BusinessImpact() {
                   <span className="font-mono text-[#D3D4DA]">{v}</span>
                 </div>
               ))}
-            </div>
-            <div className="flex-1 rounded-card border border-[#22322A] bg-[#141B17] p-6">
+            </TiltCard>
+            <TiltCard max={3} className="flex-1 rounded-card border border-[#22322A] bg-[#141B17] p-6">
               <div className="mb-4 flex items-center gap-1.5 text-xs text-success">
                 <TrendingUp size={14} /> After
               </div>
@@ -69,7 +70,7 @@ export function BusinessImpact() {
                   <span className="font-mono text-[#F5F3EE]">{v}</span>
                 </div>
               ))}
-            </div>
+            </TiltCard>
           </div>
         </Reveal>
       </div>
